@@ -1,23 +1,23 @@
 # web-cesta-tracker
 
-Web estática que enseña la evolución diaria del precio de una cesta de la compra en bonÀrea.
+Static website that shows how the price of a grocery basket at bonÀrea changes day by day. The interface is in Spanish.
 
-Los datos vienen de [casa-api](https://github.com/Horiol/casa-api) (`/api/cesta/…`), que corre en una Raspberry Pi de casa. Una tarea diaria guarda allí los precios.
+The data comes from [casa-api](https://github.com/Horiol/casa-api) (`/api/basket/…`), which runs on a Raspberry Pi at home where a daily job stores the prices.
 
-- `index.html`, `app.js`: la página, en HTML y JS sin librerías ni compilación.
-- `config.js`: la dirección de la API.
+- `index.html`, `app.js`: the page, in plain HTML and JS, with no libraries or build step.
+- `config.js`: the API base URL.
 
-## Desplegar
+## Deploy
 
-No hay paso de compilación: se publica la carpeta tal cual.
+There is no build step: the folder is published as is.
 
-- **Cloudflare Pages:** conectar el repo, *Framework preset* = None, *Build command* vacío, *Build output directory* = `/`.
-- **AWS Amplify** (cuenta personal): conectar el repo, sin build. *Base directory* = `/`.
+- **Cloudflare Pages:** connect the repo, *Framework preset* = None, empty *Build command*, *Build output directory* = `/`.
+- **AWS Amplify** (personal account): connect the repo, no build settings, *Base directory* = `/`.
 
-## Probar en local
+## Run locally
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Abre http://localhost:8080. La API admite CORS desde cualquier origen.
+Open http://localhost:8080. The API allows CORS from any origin.

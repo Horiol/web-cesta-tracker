@@ -128,15 +128,17 @@ const API = (window.CASA_API || '').replace(/\/$/, '');
 $('api-link').href = API + '/docs';
 const pedir = (ruta) => fetch(API + ruta).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 
-Promise.all([pedir('/cesta/resumen'), pedir('/cesta/productos?historial=true')])
+Promise.all([pedir('/basket/summary'), pedir('/basket/products?history=true')])
   .then(([res, prods]) => {
     DATOS = {
-      super: res.super,
-      actualizado: res.actualizado,
-      productos_cesta: res.productos_cesta,
-      cesta: res.cesta.map((d) => [d.fecha, d.total, d.productos]),
-      productos: prods.filter((p) => p.historial && p.historial.length).map((p) => ({
-        ...p, historial: p.historial.map((h) => [h.fecha, h.precio, h.precio_ref ?? null]),
+      super: res.store,
+      actualizado: res.updated_at,
+      productos_cesta: res.basket_size,
+      cesta: res.days.map((d) => [d.date, d.total, d.products]),
+      productos: prods.filter((p) => p.history && p.history.length).map((p) => ({
+        clave: p.key, nombre: p.name, nombre_super: p.store_name, formato: p.package,
+        unidad_ref: p.unit, aproximado: p.approximate,
+        historial: p.history.map((h) => [h.date, h.price, h.unit_price ?? null]),
       })),
     };
     pintar();
