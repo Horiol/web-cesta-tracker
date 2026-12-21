@@ -8,6 +8,7 @@ const fechaLarga = (f) => new Date(f + 'T12:00').toLocaleDateString('es-ES', { d
 const restarDias = (f, d) => { const x = new Date(f + 'T12:00'); x.setDate(x.getDate() - d); return x.toISOString().slice(0, 10); };
 
 let DATOS = null, SEL = null, RANGO = 0;
+let test = null;
 
 // Serie comparable de un producto: €/kg para productos a peso aproximado, precio si no.
 function serie(p) {
